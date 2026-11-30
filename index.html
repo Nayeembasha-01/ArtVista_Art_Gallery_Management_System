@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ArtVista | Art Gallery Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+
+    <!-- NAVBAR -->
+
+    <header>
+
+        <div class="logo">Art<span>Vista</span></div>
+
+        <nav>
+
+            <a href="#dashboard">Dashboard</a>
+
+            <a href="#gallery">Gallery</a>
+
+            <a href="#add-art">Add Artwork</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- HERO BANNER -->
+
+    <section class="hero">
+
+        <h1>Art Gallery Management System</h1>
+
+        <p>Curate, manage, and showcase fine art collections seamlessly. Built with HTML, CSS & JavaScript.</p>
+
+        <a href="#add-art" class="btn btn-accent" style="padding: 10px 25px; text-decoration: none;">+ Add New Artwork</a>
+
+    </section>
+
+
+
+    <div class="container">
+
+
+
+        <!-- DASHBOARD STATS -->
+
+        <section id="dashboard" class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3 id="total-count">0</h3>
+
+                <p>Total Artworks</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3 id="available-count">0</h3>
+
+                <p>Available for Sale</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3 id="sold-count">0</h3>
+
+                <p>Sold Pieces</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3 id="total-value">₹0</h3>
+
+                <p>Total Collection Value</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SEARCH & FILTER BAR -->
+
+        <div class="controls">
+
+            <input type="text" id="search-input" placeholder="Search by artwork title or artist name...">
+
+            <select id="category-filter">
+
+                <option value="All">All Categories</option>
+
+                <option value="Abstract">Abstract</option>
+
+                <option value="Landscape">Landscape</option>
+
+                <option value="Portrait">Portrait</option>
+
+                <option value="Modern">Modern</option>
+
+            </select>
+
+            <select id="status-filter">
+
+                <option value="All">All Status</option>
+
+                <option value="Available">Available</option>
+
+                <option value="Sold">Sold</option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- GALLERY DISPLAY -->
+
+        <section id="gallery">
+
+            <h2 class="section-title">Exhibition Catalog</h2>
+
+            <div class="gallery-grid" id="gallery-grid">
+
+                <!-- Artworks will be dynamically rendered here by JavaScript -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ADD ARTWORK FORM (ADMIN PANEL) -->
+
+        <section id="add-art" class="admin-section">
+
+            <h2 class="section-title">Add New Artwork to Gallery</h2>
+
+            <form id="art-form" class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="title">Artwork Title *</label>
+
+                    <input type="text" id="title" placeholder="e.g., Golden Horizon" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="artist">Artist Name *</label>
+
+                    <input type="text" id="artist" placeholder="e.g., Aarav Sharma" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="category">Category *</label>
+
+                    <select id="category" required>
+
+                        <option value="Abstract">Abstract</option>
+
+                        <option value="Landscape">Landscape</option>
+
+                        <option value="Portrait">Portrait</option>
+
+                        <option value="Modern">Modern</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="price">Price (₹) *</label>
+
+                    <input type="number" id="price" placeholder="e.g., 15000" min="100" required>
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <label for="image-url">Image URL (Leave blank for default art image)</label>
+
+                    <input type="url" id="image-url" placeholder="https://example.com/painting.jpg">
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <label for="description">Artwork Description</label>
+
+                    <textarea id="description" rows="2" placeholder="Brief story or medium used (e.g., Oil on canvas, 24x36 inches)..."></textarea>
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <button type="submit" class="btn btn-accent" style="padding: 12px; font-size: 1rem;">Add Artwork to Catalog</button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+
+    </div>
+
+
+
+    <!-- MODAL FOR VIEWING ARTWORK & BUYER INQUIRY -->
+
+    <div class="modal" id="art-modal">
+
+        <div class="modal-content">
+
+            <span class="modal-close" id="close-modal">\&times;</span>
+
+            <img src="" alt="Artwork" class="modal-img" id="modal-img">
+
+            <div class="modal-body">
+
+                <span class="art-category" id="modal-category">Category</span>
+
+                <h2 id="modal-title" style="margin: 5px 0; color: var(--primary);">Title</h2>
+
+                <p id="modal-artist" style="color: var(--text-muted); margin-bottom: 10px;">By Artist</p>
+
+                <p id="modal-desc" style="margin-bottom: 15px; font-size: 0.95rem;">Description goes here.</p>
+
+                <h3 id="modal-price" style="color: var(--accent); margin-bottom: 15px;">₹0</h3>
+
+
+
+                <div id="inquiry-box" style="border-top: 1px solid #eee; padding-top: 15px;">
+
+                    <h4 style="margin-bottom: 8px;">Interested in purchasing?</h4>
+
+                    <div style="display: flex; gap: 10px;">
+
+                        <input type="text" id="buyer-name" placeholder="Your Name" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:4px;">
+
+                        <button class="btn btn-primary" onclick="sendInquiry()">Send Inquiry</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>\&copy; 2026 ArtVista Gallery Management System | B.Tech 1st Year Web Development Project</p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT LOGIC -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
